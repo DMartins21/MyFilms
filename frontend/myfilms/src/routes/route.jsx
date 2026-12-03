@@ -2,7 +2,7 @@ import {Route, BrowserRouter, Routes} from 'react-router-dom'
 import ProtectRoute from './protectRoute.jsx'
 
 //Home
-import App from '../App.jsx'
+import Home from '../pages/Home/index.jsx'
 
 //Components
 import Header from '../components/Header/index.jsx'
@@ -52,7 +52,7 @@ function RoutesApp()
                     <Route path='/filmes/:id' element={< Details />} />
                     <Route path='/posts' element={< Posts />} />
                     <Route path='/posts/:id' element={< PostDetails />} />
-                    <Route path='/' element={< App />} />
+                    <Route path='/' element={< Home />} />
 
                     <Route element={<ProtectRoute allowedRoles={['Admin', 'User', 'SuperAdmin']} />}>
 
@@ -76,7 +76,7 @@ function RoutesApp()
                     <Route path='*' element={< Error />} />
                     
                 </Routes>
-                <Footer />
+            <Footer />
         </BrowserRouter>
     )
 }

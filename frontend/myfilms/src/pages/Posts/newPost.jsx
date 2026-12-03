@@ -1,6 +1,6 @@
-import './css/newPost.css'
 import { useState } from "react";
-import blogPost from '../../services/blogPostApi'
+import PostForm from '../../components/Forms/PostForm';
+import NewPostRequest from '../../services/postService/NewPost'
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
@@ -13,18 +13,7 @@ function NewPost(){
 
     async function createPost(title, content, typeContent){
         try{
-       await blogPost('NewPost', {
-            method: 'POST',
-            headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${sessionStorage.getItem('tokenSession')}`
-            },
-            body: JSON.stringify({
-                title,
-                content,
-                typeContent
-                })
-            })
+       await NewPostRequest({ title, content, typeContent })
         }catch(e){
             console.error(e);
             return;
@@ -42,15 +31,15 @@ function NewPost(){
 
     return(
         <>
-        <div className="newpost-card">
-            <form className="newpost-infos" onSubmit={handleSubmit}>
-                <span className="info-title">Informe o Titulo</span>
-                <input className="input-value" type="text" placeholder="Titulo do Post" value={title} onChange={(e) => setTitle(e.target.value)} required></input>
-                <textarea className="input-value-content" type="text" placeholder="Escreva seu post" value={content} onChange={(e) => setContent(e.target.value)} required></textarea>
-                <input className="input-value-typeContent" type="text" placeholder="Tipo do conteúdo" value={typeContent} onChange={(e) => setTypeContent(e.target.value)} required></input>
-                <button className="form-button" type="submit">Enviar Post</button>
-            </form>
-        </div>
+            <PostForm 
+            handleSubmit={handleSubmit}
+            title={title}
+            setTitle={setTitle}
+            content={content}
+            setContent={setContent}
+            typeContent={typeContent}
+            setTypeContent={setTypeContent}
+            />
         </>
     )
 }
