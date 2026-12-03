@@ -18,7 +18,7 @@ export default function FormFilmSubmit({
                 <input type= "text" placeholder="Genero" value={genre} onChange={(e) => setGenre(e.target.value)} maxLength="255"></input>
                 
                 <label>Lançamento</label>
-                <input type= "date" placeholder="Ano de Lançamento" value={releaseDate} onChange={(e) => setReleaseDate(e.target.value)} required></input>
+                <input type= "date" placeholder="Ano de Lançamento" value={releaseDate} onChange={(e) => setReleaseDate(e.target.value)}  required></input>
                 
                 <label>Imagem URL</label>
                 <input type= "text" placeholder="URL da Imagem" value={imageUrl} onChange={(e) => setImageUrl(e.target.value)}></input>

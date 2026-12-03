@@ -1,17 +1,13 @@
 import Films from '../../../services/filmsService/getFilms';
 import DeleteFilm from '../../../services/filmsService/deleteFilm';
 import { useState, useEffect } from 'react';
-import './css/filmsPage.css'
-import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import { Box, Button, Card, Image } from "@chakra-ui/react"
-
+import AdminFilmsCard from '../../../components/Films/FavoritesPage';
 
 
 export default function AdminFilms(){
 
     const [filmes, setFilmes] = useState([])
-    const navigate = useNavigate()
 
     useEffect(() => {
     async function getFilms() {
@@ -42,30 +38,7 @@ async function handleDeleteFilm(id){
 
 return(
     <>
-        <div className='admin-films-grid'>
-        {filmes.map(filmes => (
-            <Card.Root key={filmes.id} width={400} overflow={'hidden'}>
-                <Box>
-                <Image src={filmes.thumbnailUrl}></Image>
-                <Card.Body>
-                <Card.Title>{filmes.title}</Card.Title>
-                <Card.Description>{filmes.description}</Card.Description>
-                <Card.Footer>
-                    <Button colorPalette={'yellow'} variant={'outline'}
-                    onClick={() => navigate(`/admin/filmes/${filmes.id}/editar`)}>
-                        Editar
-                    </Button>
-                    <Button colorPalette={'red'} onClick={
-                        () => handleDeleteFilm(filmes.id)
-                        }>
-                        Deletar
-                    </Button>
-                </Card.Footer>
-                </Card.Body>
-                </Box>
-            </Card.Root>    
-        ))}
-        </div>
+        <AdminFilmsCard filmes={filmes} handleDeleteFilm={handleDeleteFilm}/>
     </>
 )
 
