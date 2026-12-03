@@ -1,0 +1,43 @@
+/* ===== RESET E BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(180deg, #141414 0%, #1f1f1f 100%);
+    color: #e0e0e0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    width: 100%;
+}
+
+#root {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.home-container {
+    width: 100%;
+    text-align: center;
+    padding: 3rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.home h2 {
+    font-size: 2.2rem;
+    color: #ffffff;
+    margin-bottom: 0.8rem;
+}
+
+.home span {
+    color: #b3b3b3;
+    font-size: 1.05rem;
+    max-width: 500px;
+}
