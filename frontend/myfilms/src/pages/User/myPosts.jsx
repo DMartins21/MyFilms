@@ -1,6 +1,6 @@
 import './css/myPosts.css'
-import Api from '../../services/userApi'
-import PostsApi from '../../services/blogPostApi'
+import GetPostsRequest from '../../services/postService/GetPosts'
+import DeletePostRequest from '../../services/postService/DeletePost'
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom';
 import { FaRegEdit } from 'react-icons/fa';
@@ -14,13 +14,7 @@ function MyPosts()
     useEffect(() => {
     async function getMyPosts()
     {
-        const data = await Api('MyPosts', {
-            method: 'GET',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${sessionStorage.getItem('tokenSession')}`,
-            }
-        });
+        const data = await GetPostsRequest('');
         setPost(data);
     }
      
@@ -29,12 +23,7 @@ function MyPosts()
 
     async function handleDelete(id) {
         try{
-            await PostsApi(`DeletePost/${id}`, {
-            method: 'DELETE',
-            headers: {
-                'Authorization': `Bearer ${sessionStorage.getItem('tokenSession')}`
-            },
-        })
+        await DeletePostRequest(`${id}`)
 
         toast.success('Post Deletado!')
         setTimeout(() => {

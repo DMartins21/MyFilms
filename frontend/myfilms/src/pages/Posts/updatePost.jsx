@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom'
-import api from '../../services/blogPostApi'
+import UpdatePostRequest from '../../services/postService/UpdatePost'
+import GetPostsRequest from '../../services/postService/GetPosts'
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import PostForm from '../../components/Forms/PostForm'; 
@@ -14,14 +15,7 @@ function UpdatePost(){
 
     async function update(){
         try {
-             await api(`UpdatePost/${id}`, {
-                method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${sessionStorage.getItem('tokenSession')}`
-                },
-                body: JSON.stringify({ title, content, typeContent })
-            });
+             await UpdatePostRequest(`${id}`, title, content, typeContent);
         } catch (error) {
             console.error(error);
             return;
@@ -33,7 +27,7 @@ function UpdatePost(){
     useEffect(() => {
         async function getPost() {
             try {
-                const data = await api(`Post/${id}`);
+                const data = await GetPostsRequest(`${id}`);
                 setPost(data);
                 setTitle(data.title)
                 setContent(data.content)
