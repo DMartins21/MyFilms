@@ -1,9 +1,9 @@
 import { useParams } from 'react-router-dom'
-import api from '../../services/blogPostApi'
+import UpdatePostRequest from '../../services/postService/UpdatePost'
+import GetPostsRequest from '../../services/postService/GetPosts'
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
-import './css/newPost.css'
- 
+import PostForm from '../../components/Forms/PostForm'; 
 
 function UpdatePost(){
 
@@ -15,14 +15,7 @@ function UpdatePost(){
 
     async function update(){
         try {
-             await api(`UpdatePost/${id}`, {
-                method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${sessionStorage.getItem('tokenSession')}`
-                },
-                body: JSON.stringify({ title, content, typeContent })
-            });
+             await UpdatePostRequest(`${id}`, title, content, typeContent);
         } catch (error) {
             console.error(error);
             return;
@@ -34,7 +27,7 @@ function UpdatePost(){
     useEffect(() => {
         async function getPost() {
             try {
-                const data = await api(`Post/${id}`);
+                const data = await GetPostsRequest(`${id}`);
                 setPost(data);
                 setTitle(data.title)
                 setContent(data.content)
@@ -57,15 +50,15 @@ function UpdatePost(){
 
     return(
         <>
-        <div className="newpost-card">
-            <form className="newpost-infos" onSubmit={handleSubmit}>
-                <span className="info-title">Informe o Titulo</span>
-                <input className="input-value" type="text" placeholder="Titulo do Post" value={title} onChange={(e) => setTitle(e.target.value)} required></input>
-                <textarea className="input-value-content" type="text" placeholder="Escreva seu post" value={content} onChange={(e) => setContent(e.target.value)} required></textarea>
-                <input className="input-value-typeContent" type="text" placeholder="Tipo do conteúdo" value={typeContent} onChange={(e) => setTypeContent(e.target.value)} required></input>
-                <button className="form-button" type="submit">Atualizar Post</button>
-            </form>
-        </div>
+            <PostForm 
+            handleSubmit={handleSubmit}
+            title={title}
+            setTitle={setTitle}
+            content={content}
+            setContent={setContent}
+            typeContent={typeContent}
+            setTypeContent={setTypeContent}
+            />
         </>
     )
 

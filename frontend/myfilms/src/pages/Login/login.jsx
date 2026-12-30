@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import Api from '../../services/loginApi';
+import { useNavigate } from 'react-router-dom';
+import LoginForm from '../../components/Forms/LoginForm';
+import LoginRequest from '../../services/loginService/login';
 import { toast } from 'react-toastify';
-import './css/loginStyle.css';
 
 function Login() {
     const [userName, setUserName] = useState('');
@@ -13,17 +13,8 @@ function Login() {
 
     const loginUser = async (userName, password) => {
         try {
-            const data = await Api('Login', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    userName,
-                    password
-                }),
-            })
-            // console.log('Login success', data)
+            const data = await LoginRequest({ userName, password})
+            console.log(data)
             sessionStorage.setItem("tokenSession", data.token)
             setTimeout(() => {
                 window.location.reload()
@@ -57,20 +48,13 @@ function Login() {
 
     return (
         <>
-            <div className="login-page">
-                <form className="login-container" onSubmit={handleSubmit}>
-                    <h2 className="form-title">Bem Vindo ao MyFilms</h2>
-                    <h4 className="form-label">Username</h4>
-                    <input type="text" placeholder="Informe seu username" value={userName} onChange={(e) => setUserName(e.target.value)} required></input>
-                    <h4 className="form-label">Password</h4>
-                    <input type="password" placeholder="Informe sua senha" value={password} onChange={(e) => setPassword(e.target.value)} required ></input>
-                    <br></br>
-                    <Link to={'/register'} className="registerBtn">Criar Conta</Link>
-                    <button className="form-button" type="submit">
-                        Login
-                    </button>
-                </form>
-            </div>
+           <LoginForm
+           handleSubmit={handleSubmit}
+           userName={userName}
+           setUserName={setUserName}
+           password={password}
+           setPassword={setPassword}
+           />
         </>
     )
 }

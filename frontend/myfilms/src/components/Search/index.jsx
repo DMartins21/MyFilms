@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import Api from '../../services/filmesApi';
+import searchTitle from '../../services/filmsService/seachFilm';
 import './style.css'
 import { toast } from 'react-toastify';
 
@@ -18,7 +18,7 @@ function Search() {
 
         const timeOutId = setTimeout(async () => {
             try {
-                const data = await Api('titulo', query);
+                const data = await searchTitle(query);
                 setSearchValue(data);
             } catch (error) {
                 console.error('Ocorreu um erro na requisição:', error);

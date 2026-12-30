@@ -2,7 +2,7 @@ import {Route, BrowserRouter, Routes} from 'react-router-dom'
 import ProtectRoute from './protectRoute.jsx'
 
 //Home
-import App from '../App.jsx'
+import Home from '../pages/Home/index.jsx'
 
 //Components
 import Header from '../components/Header/index.jsx'
@@ -13,7 +13,6 @@ import Unauthorized from '../pages/Unauthorized/index.jsx'
 
 //Filmes
 import Filmes from '../pages/Filmes/index.jsx'
-import SubmitFilm from '../pages/Filmes/submitFilm.jsx'
 import Details from '../pages/Filmes/details.jsx'
 
 //Login
@@ -33,10 +32,11 @@ import PostDetails from '../pages/Posts/details.jsx'
 import MyPosts from '../pages/User/myPosts.jsx'
 import NewPost from '../pages/Posts/newPost.jsx'
 import UpdatePost from '../pages/Posts/updatePost.jsx'
-import AdminFilms from '../pages/Admin/AdminFilms.jsx'
 
 //Admin
-
+import AdminFilms from '../pages/Admin/Films/ViewFilms.jsx'
+import SubmitFilm from '../pages/Admin/Films/submitFilm.jsx'
+import EditFilm from '../pages/Admin/Films/editFilm.jsx'
 
 function RoutesApp()
 {   
@@ -52,7 +52,7 @@ function RoutesApp()
                     <Route path='/filmes/:id' element={< Details />} />
                     <Route path='/posts' element={< Posts />} />
                     <Route path='/posts/:id' element={< PostDetails />} />
-                    <Route path='/' element={< App />} />
+                    <Route path='/' element={< Home />} />
 
                     <Route element={<ProtectRoute allowedRoles={['Admin', 'User', 'SuperAdmin']} />}>
 
@@ -68,14 +68,15 @@ function RoutesApp()
                     </Route>
                     <Route element={<ProtectRoute allowedRoles={['Admin', 'SuperAdmin']} />}>
                         <Route path='/filmes/submit' element={< SubmitFilm />} />
-                        <Route path='/admin/optionsFilms' element={<AdminFilms/>} />
+                        <Route path='/admin/filmes/:id/editar' element={< EditFilm />} />
+                        <Route path='/admin/filmes' element={<AdminFilms/>} />
                     </Route>
 
                     <Route path='/unauthorized' element={< Unauthorized />} />
                     <Route path='*' element={< Error />} />
                     
                 </Routes>
-                <Footer />
+            <Footer />
         </BrowserRouter>
     )
 }

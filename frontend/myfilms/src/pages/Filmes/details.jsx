@@ -4,7 +4,7 @@ import Error from '../Error'
 import './css/styleDetails.css'
 import { toast } from 'react-toastify'
 import UserApi from '../../services/userApi'
-import Api from '../../services/filmesApi'
+import getFilms from '../../services/filmsService/getFilms'
 
 
 function Details()
@@ -16,7 +16,7 @@ function Details()
 
         async function getDetails(){
             try{
-                const data = await Api(id)
+                const data = await getFilms(id)
                 setFilme(data)
             }catch(error){
                 console.error('Ocorreu um erro na requisição:', error)

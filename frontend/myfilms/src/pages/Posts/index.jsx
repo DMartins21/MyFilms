@@ -1,12 +1,11 @@
 import {useState, useEffect} from 'react'
 import {Link} from 'react-router-dom'
 import Error from '../Error'
-import Api from '../../services/blogPostApi'
+import  GetPostsRequest  from '../../services/postService/GetPosts'
 import './css/index.css'
 
 function Posts()
 {
-
     const [posts, setPosts] = useState([])
     const [loading, setLoading] = useState(true)
 
@@ -15,7 +14,7 @@ function Posts()
         async function getPosts()
         {
             try{
-                const data = await Api('BlogPosts')
+                const data = await GetPostsRequest()
                 setPosts(data)
             }catch(error){
                 console.error("Ocorreu um erro", error)

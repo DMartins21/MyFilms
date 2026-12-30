@@ -2,7 +2,7 @@ import {useState, useEffect} from 'react'
 import {useParams, Link} from 'react-router-dom'
 import Error from '../Error'
 import './css/details.css'
-import Api from '../../services/blogPostApi'
+import GetPostsRequest from '../../services/postService/GetPosts'
 import {MdArrowBack} from 'react-icons/md';
 
 
@@ -16,7 +16,7 @@ function Details()
 
         async function getDetails(){
             try{
-                const data = await Api(`Post/${id}`)
+                const data = await GetPostsRequest(`${id}`)
                 setPost(data)
             }catch(error){
                 console.error('Ocorreu um erro na requisição:', error)
