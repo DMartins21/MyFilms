@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import RegisterRequest from '../../services/loginService/register';
 import { toast } from 'react-toastify';
-import './css/loginStyle.css';
 import RegisterForm from '../../components/Forms/RegisterForm';
 
 
