@@ -1,8 +1,7 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import Api from '../../services/loginApi';
-
+import LogoutRequest from '../../services/loginService/logout';
 
 function Logout() {
 
@@ -10,12 +9,7 @@ function Logout() {
 
     const logoutUser = async () => {
         try {
-            await Api('Revoke', {
-                method: 'POST',
-                headers: {
-                    'Authorization': `Bearer ${sessionStorage.getItem('tokenSession')}`
-                },
-            })
+            await LogoutRequest()
             }
             catch (e) {
             console.error('Um erro ocorreu:', e)

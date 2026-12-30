@@ -27,8 +27,6 @@ function NewPost(){
         await createPost(title, content, typeContent);
     }
 
-
-
     return(
         <>
             <PostForm 

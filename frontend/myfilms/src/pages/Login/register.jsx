@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Api from '../../services/loginApi';
+import RegisterRequest from '../../services/loginService/register';
 import { toast } from 'react-toastify';
 import './css/loginStyle.css';
+import RegisterForm from '../../components/Forms/RegisterForm';
 
 
 function Register() {
@@ -15,17 +16,7 @@ function Register() {
 
     const registerUser = async (userName, email, password) => {
         try {
-            const data = await Api('Register', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    userName,
-                    email,
-                    password
-                }),
-            })
+            const data = await RegisterRequest({ userName, email, password })
             
             console.log('Register success', data)
             navigate('/Login')
@@ -77,22 +68,15 @@ function Register() {
 
     return (
         <>
-
-            <div className="login-page">
-                <form className="login-container" onSubmit={handleSubmit}>
-                    <h2 className="form-title">Registre-se no MyFilms</h2>
-                    <h4 className="form-label">Username</h4>
-                    <input type="text" placeholder="Informe seu username" value={userName} onChange={(e) => setUserName(e.target.value)} required></input>
-                    <h4 className="form-label">Email</h4>
-                    <input type="email" placeholder="Informe seu email" value={email} onChange={(e) => setEmail(e.target.value)} required></input>
-                    <h4 className="form-label">Password</h4>
-                    <input type="password" placeholder="Informe sua senha" value={password} onChange={(e) => setPassword(e.target.value)} required></input>
-                    <br></br>
-                    <button className="form-button" type="submit">
-                        Registrar
-                    </button>
-                </form>
-            </div>
+            <RegisterForm
+            handleSubmit={handleSubmit}
+            userName={userName}
+            setUserName={setUserName}
+            email={email}
+            setEmail={setEmail}
+            password={password}
+            setPassword={setPassword}
+            />
         </>
     )
 }
