@@ -1,4 +1,4 @@
-import './css/loginstyle.css'
+import './css/loginStyle.css'
 import { Link } from "react-router-dom"
 
 export default function LoginForm({handleSubmit, userName, setUserName, password, setPassword}){

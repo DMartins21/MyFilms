@@ -1,4 +1,4 @@
-import './css/loginstyle.css'
+import './css/loginStyle.css'
 
 export default function RegisterForm({handleSubmit, userName, setUserName, email, setEmail, password, setPassword}){
     return(
